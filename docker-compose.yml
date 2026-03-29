@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    image: todoapi:latest
+    container_name: todoapi_app
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=db;Database=TodoDb;User Id=sa;Password=.7T0q0fY+ix=;TrustServerCertificate=True
+    depends_on:
+      - db
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: todoapi_db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=.7T0q0fY+ix=
+    ports:
+      - "1433:1433"
